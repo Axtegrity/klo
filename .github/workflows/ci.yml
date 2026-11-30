@@ -22,9 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # Default credentials setting, as in Code Quality: with persist-credentials false, checkout's "Removing auth" step runs
+      # `git submodule foreach`, which fails on main's stray gitlink .claude/worktrees/agent-a579e60759692e4dd (no .gitmodules).
+      # The token is read-only here (permissions: contents: read).
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -48,9 +49,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      # Default credentials setting, as in Code Quality: with persist-credentials false, checkout's "Removing auth" step runs
+      # `git submodule foreach`, which fails on main's stray gitlink .claude/worktrees/agent-a579e60759692e4dd (no .gitmodules).
+      # The token is read-only here (permissions: contents: read).
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
