@@ -7,6 +7,7 @@ All notable changes to the KLO platform. Format follows [Keep a Changelog](https
 ## [Unreleased]
 
 ### Added
+- **Survey intro hero, edge to edge** — the "State of AI in the Black Church" survey page now opens with a full-width night-scene hero (church with glowing cross, congregation, network lines, flowing waves) drawn in code so it fills any screen without stretching and fades into the page. The headline and the line "Your voice matters..." are live text over it; the button now reads "Take the Survey" for this survey (others keep "Begin Survey"). The old boxed graphic on this page is replaced; the PNG files stay for email and link previews.
 - **Survey page hero graphic** — the intro screen of "The State of AI in the Black Church" now shows the campaign graphic where the clipboard icon was. Other surveys keep the icon.
 - **Survey link preview graphic — "The State of AI in the Black Church"** — the survey link now shows the campaign graphic (1200x630 preview image) when texted, pasted into social posts or placed in an email. The full graphic is also hosted at `/survey/ai-black-church-graphic.png` so email blasts can use it as a clickable image.
 

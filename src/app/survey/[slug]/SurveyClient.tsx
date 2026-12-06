@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
@@ -13,6 +12,7 @@ import {
 } from "lucide-react";
 import Button from "@/components/shared/Button";
 import LeadCaptureForm, { type LeadData } from "@/components/shared/LeadCaptureForm";
+import SurveyHero from "./SurveyHero";
 
 // ------------------------------------------------------------
 // Types
@@ -63,13 +63,10 @@ function getFingerprint(): string {
 // Component
 // ------------------------------------------------------------
 
-// Campaign graphics shown at the top of a survey's intro screen (served from /public/survey).
-const SURVEY_HERO_GRAPHICS: Record<string, { src: string; alt: string }> = {
-  "ai-black-church": {
-    src: "/survey/ai-black-church-graphic.png",
-    alt: "The State of AI in the Black Church. Your voice matters. Take the Survey.",
-  },
-};
+// Surveys that open with the edge-to-edge hero instead of the clipboard icon.
+const HERO_SURVEYS = new Set(["ai-black-church"]);
+const HERO_TAGLINE =
+  "Your voice matters. Help shape the conversation around faith, leadership, and innovation.";
 
 export default function SurveyClient({ slug }: { slug: string }) {
   const [survey, setSurvey] = useState<Survey | null>(null);
@@ -331,42 +328,40 @@ export default function SurveyClient({ slug }: { slug: string }) {
 
   // -- Intro Screen --
   if (!started) {
+    const hasHero = HERO_SURVEYS.has(slug);
     return (
-      <div className="min-h-screen px-6 py-24 md:py-32 bg-[#0D1117]">
+      <div className={`min-h-screen bg-[#0D1117] ${hasHero ? "" : "px-6 py-24 md:py-32"}`}>
+        {hasHero && (
+          <SurveyHero
+            title={survey.title}
+            subtitle={survey.description}
+            tagline={HERO_TAGLINE}
+          />
+        )}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="max-w-2xl mx-auto text-center space-y-8"
+          className={`max-w-2xl mx-auto text-center space-y-8 ${hasHero ? "px-6 pt-4 pb-24" : ""}`}
         >
-          {SURVEY_HERO_GRAPHICS[slug] ? (
-            <div className="flex justify-center">
-              <Image
-                src={SURVEY_HERO_GRAPHICS[slug].src}
-                alt={SURVEY_HERO_GRAPHICS[slug].alt}
-                width={1122}
-                height={1402}
-                priority
-                sizes="(max-width: 640px) 100vw, 448px"
-                className="w-full max-w-md h-auto rounded-2xl shadow-[0_0_60px_rgba(34,211,238,0.15)]"
-              />
-            </div>
-          ) : (
-            <div className="flex justify-center">
-              <div className="w-20 h-20 rounded-2xl bg-[#2764FF]/10 flex items-center justify-center">
-                <ClipboardList size={36} className="text-[#2764FF]" />
+          {!hasHero && (
+            <>
+              <div className="flex justify-center">
+                <div className="w-20 h-20 rounded-2xl bg-[#2764FF]/10 flex items-center justify-center">
+                  <ClipboardList size={36} className="text-[#2764FF]" />
+                </div>
               </div>
-            </div>
-          )}
 
-          <div className="space-y-4">
-            <h1 className="font-display text-3xl md:text-4xl font-bold text-klo-text">
-              {survey.title}
-            </h1>
-            {survey.description && (
-              <p className="text-klo-muted text-lg">{survey.description}</p>
-            )}
-          </div>
+              <div className="space-y-4">
+                <h1 className="font-display text-3xl md:text-4xl font-bold text-klo-text">
+                  {survey.title}
+                </h1>
+                {survey.description && (
+                  <p className="text-klo-muted text-lg">{survey.description}</p>
+                )}
+              </div>
+            </>
+          )}
 
           {survey.intro_text && (
             <div className="text-left bg-[#011A5E]/30 border border-[#0E3783]/50 rounded-2xl p-6">
@@ -382,7 +377,7 @@ export default function SurveyClient({ slug }: { slug: string }) {
           </div>
 
           <Button variant="primary" size="lg" onClick={() => setStarted(true)}>
-            Begin Survey
+            {hasHero ? "Take the Survey" : "Begin Survey"}
           </Button>
         </motion.div>
       </div>
