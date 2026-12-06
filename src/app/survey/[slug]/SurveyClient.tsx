@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
@@ -61,6 +62,14 @@ function getFingerprint(): string {
 // ------------------------------------------------------------
 // Component
 // ------------------------------------------------------------
+
+// Campaign graphics shown at the top of a survey's intro screen (served from /public/survey).
+const SURVEY_HERO_GRAPHICS: Record<string, { src: string; alt: string }> = {
+  "ai-black-church": {
+    src: "/survey/ai-black-church-graphic.png",
+    alt: "The State of AI in the Black Church. Your voice matters. Take the Survey.",
+  },
+};
 
 export default function SurveyClient({ slug }: { slug: string }) {
   const [survey, setSurvey] = useState<Survey | null>(null);
@@ -330,11 +339,25 @@ export default function SurveyClient({ slug }: { slug: string }) {
           transition={{ duration: 0.5 }}
           className="max-w-2xl mx-auto text-center space-y-8"
         >
-          <div className="flex justify-center">
-            <div className="w-20 h-20 rounded-2xl bg-[#2764FF]/10 flex items-center justify-center">
-              <ClipboardList size={36} className="text-[#2764FF]" />
+          {SURVEY_HERO_GRAPHICS[slug] ? (
+            <div className="flex justify-center">
+              <Image
+                src={SURVEY_HERO_GRAPHICS[slug].src}
+                alt={SURVEY_HERO_GRAPHICS[slug].alt}
+                width={1122}
+                height={1402}
+                priority
+                sizes="(max-width: 640px) 100vw, 448px"
+                className="w-full max-w-md h-auto rounded-2xl shadow-[0_0_60px_rgba(34,211,238,0.15)]"
+              />
             </div>
-          </div>
+          ) : (
+            <div className="flex justify-center">
+              <div className="w-20 h-20 rounded-2xl bg-[#2764FF]/10 flex items-center justify-center">
+                <ClipboardList size={36} className="text-[#2764FF]" />
+              </div>
+            </div>
+          )}
 
           <div className="space-y-4">
             <h1 className="font-display text-3xl md:text-4xl font-bold text-klo-text">
