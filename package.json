@@ -40,7 +40,7 @@
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
-    "@sentry/nextjs": "^10.47.0",
+    "@sentry/nextjs": "^10.75.2",
     "@stripe/stripe-js": "^8.11.0",
     "@supabase/supabase-js": "^2.101.1",
     "@upstash/ratelimit": "^2.0.8",
@@ -53,7 +53,7 @@
     "lucide-react": "^0.575.0",
     "mammoth": "^1.12.0",
     "next": "16.5.2",
-    "next-auth": "^4.24.13",
+    "next-auth": "^4.24.15",
     "otpauth": "^9.5.0",
     "pdf-lib": "^1.17.1",
     "pdf-parse": "^2.4.5",
@@ -83,7 +83,8 @@
     "@xmldom/xmldom": "^0.9.10",
     "uuid": "^11.1.1",
     "postcss": "^8.5.15",
-    "vite": "^8.0.16"
+    "vite": "^8.0.16",
+    "browserslist": "4.28.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.1",
