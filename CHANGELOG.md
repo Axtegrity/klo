@@ -26,6 +26,9 @@ All notable changes to the KLO platform. Format follows [Keep a Changelog](https
 ### Security: build and test only packages (2026-12-28)
 - handlebars 4.7.9 -> 4.7.10 and vite 8.0.16 -> 8.1.7 (overrides pins; vite brings rolldown 1.1.8), js-yaml 4.1.1 -> 4.3.2. Build and test only. Left for their own pull requests: tar, sharp and domutils (major version changes).
 
+### Security: websocket-driver 0.7.5 -> 0.8.3, major version (2026-12-28)
+- websocket-driver 0.7.5 -> 0.8.3 through an overrides pin, with websocket-extensions 0.1.4 -> 0.3.0 (clears 1 critical and 7 high advisories). It is installed through firebase-admin's database client (faye-websocket), which this app does not use; the app uses firebase-admin for push messages only.
+
 ## [2026-09-10] — Content Automation Reputable-Source Fix
 
 ### Fixed
