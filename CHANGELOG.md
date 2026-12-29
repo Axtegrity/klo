@@ -6,6 +6,9 @@ All notable changes to the KLO platform. Format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Security: dependency upgrades (2026-12-28)
+- Small-step upgrades for packages that ship in the live site: @sentry/nextjs 10.47.0 -> 10.78.3, mammoth 1.12.3, zod 4.6.6, and inner packages @fastify/busboy, @grpc/grpc-js, @xmldom/xmldom, brace-expansion, browserslist (new `overrides` pin 4.28.7), cross-spawn, es-toolkit, fast-uri, nanoid, postcss, source-map-js, ws. Clears 42 of the 57 critical or high findings in the live site. Left out: next-auth 4.24.15 (it would make the NEXTAUTH_URL setting win over the address a visitor is on, and that setting names klo-app.vercel.app, so sign in would land on the wrong address; the setting has to change first), image-size, unzipper, websocket-driver (major version changes) and Capacitor (needs a native app build).
+
 ### Added
 - **Survey intro hero, edge to edge** — the "State of AI in the Black Church" survey page now opens with a full-width night-scene hero (church with glowing cross, congregation, network lines, flowing waves) drawn in code so it fills any screen without stretching and fades into the page. The headline and the line "Your voice matters..." are live text over it; the button now reads "Take the Survey" for this survey (others keep "Begin Survey"). The old boxed graphic on this page is replaced; the PNG files stay for email and link previews.
 - **Survey page hero graphic** — the intro screen of "The State of AI in the Black Church" now shows the campaign graphic where the clipboard icon was. Other surveys keep the icon.
