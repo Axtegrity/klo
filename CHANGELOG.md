@@ -14,6 +14,9 @@ All notable changes to the KLO platform. Format follows [Keep a Changelog](https
 - **Survey page hero graphic** — the intro screen of "The State of AI in the Black Church" now shows the campaign graphic where the clipboard icon was. Other surveys keep the icon.
 - **Survey link preview graphic — "The State of AI in the Black Church"** — the survey link now shows the campaign graphic (1200x630 preview image) when texted, pasted into social posts or placed in an email. The full graphic is also hosted at `/survey/ai-black-church-graphic.png` so email blasts can use it as a clickable image.
 
+### Security: unzipper 0.10.14 -> 0.12.5, major version (2026-12-28)
+- unzipper 0.10.14 -> 0.12.5 through an overrides pin (clears 1 high advisory, GHSA-2756-j7rr-9464). It is installed because exceljs lists it and is used only by exceljs's streaming reader, which this app does not call; the app reads spreadsheets with workbook.xlsx.load.
+
 ### Security
 - **Security patch — Next.js updated 16.4.6 to 16.5.2** — picks up the fixes for the Next.js advisories published December 15, 2026. Only the `next` package changed.
 - **Security patch — Next.js updated 16.3.8 to 16.4.2** — closes GHSA-2464-fhr4-w9xw (critical RCE, Image Optimization API with SVG files), GHSA-673q-mjm6-r5xr (critical RCE, `use cache` functions returning typed arrays) and GHSA-p3m5-59mp-jv5r (high DoS, App Router server actions); 16.4.1 is the first fixed release and 16.4.2 is a bug-fix backport on top. Only the `next` package changed. No `use cache` and no server actions found in `src`; `next/image` is used and `dangerouslyAllowSVG` is not set. Not deployed.
