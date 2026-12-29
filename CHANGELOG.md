@@ -6,6 +6,9 @@ All notable changes to the KLO platform. Format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Security: image-size 1.2.1 -> 2.0.3, major version (2026-12-28)
+- image-size 1.2.1 -> 2.0.3 through an overrides pin (clears 2 high advisories, GHSA-5p2g-fcmc-qvqq and GHSA-w3rx-r6r6-pgpr). It is installed only because pptxgenjs lists it; pptxgenjs does not load it at run time. Slide export was probed with an image on the new version.
+
 ### Security: dependency upgrades (2026-12-28)
 - Small-step upgrades for packages that ship in the live site: @sentry/nextjs 10.47.0 -> 10.78.3, mammoth 1.12.3, zod 4.6.6, and inner packages @fastify/busboy, @grpc/grpc-js, @xmldom/xmldom, brace-expansion, browserslist (new `overrides` pin 4.28.7), cross-spawn, es-toolkit, fast-uri, nanoid, postcss, source-map-js, ws. Clears 42 of the 57 critical or high findings in the live site. Left out: next-auth 4.24.15 (it would make the NEXTAUTH_URL setting win over the address a visitor is on, and that setting names klo-app.vercel.app, so sign in would land on the wrong address; the setting has to change first), image-size, unzipper, websocket-driver (major version changes) and Capacitor (needs a native app build).
 
